@@ -13,6 +13,13 @@ Activates when writing or updating PHPUnit coverage (Kernel, Functional, Browser
    ddev exec phpunit -c web/core/phpunit.xml.dist modules/custom/<module>/tests
    ```
    - Provide module-specific paths so suites stay fast and isolated.
+   - Prefer the curated runner when you need to mix suites or inspect logs:
+     ```bash
+     ddev test unit|kernel|functional|module <name>|module all
+     ddev test -vvv module bm_aggrid   # prints each class::method + file before execution
+     ```
+     * `-v` = runner messages only, `-vv` = stream PHPUnit output, `-vvv` = list every test method (module, class, file:line) before it runs.
+     * Runner outputs live under `.ddev/phpunit_logs/` (`phpunit_master.log`, per-test logs, `summary.tsv`, optional coverage HTML). Reference these files when sharing failures with teammates.
 
 2. **Directory layout & naming**
    - Kernel tests → `tests/src/Kernel`
