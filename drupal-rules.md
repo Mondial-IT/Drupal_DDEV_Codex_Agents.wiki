@@ -19,4 +19,11 @@ bm_config_sync.admin_styles:
   css:
     theme:
       css/bm_config_sync_admin.css: {}
+
+## Off-canvas dialog links
+
+To open links in Drupal’s off-canvas sidebar:
+- Add `use-ajax` plus dialog attributes: `data-dialog-type="dialog"`, `data-dialog-renderer="off_canvas"`, and optional `data-dialog-options` (e.g., `{"position":"end","width":"40%"}`).
+- Ensure the attached library depends on `core/drupal.ajax`, `core/drupal.dialog.ajax`, and `core/drupal.dialog.off_canvas`.
+- Generate links with render arrays (`#type: link`, `#url`, `#title`) and avoid client-side injection of actions when server-side output can include the attributes.
 ```
