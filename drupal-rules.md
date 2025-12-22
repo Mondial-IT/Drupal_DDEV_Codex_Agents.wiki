@@ -19,6 +19,13 @@ bm_config_sync.admin_styles:
   css:
     theme:
       css/bm_config_sync_admin.css: {}
+```
+
+## Form weight handling
+
+- Drupal respects element `#weight` only; relative insertion order is not guaranteed once other alters/processors run. Always set an explicit `#weight` (or insert before a known sibling) rather than relying on array order.
+- When placing elements near existing items (e.g., before a table built from a fieldset like `links`), read the target element’s weight and set your element’s weight slightly lower (e.g., `links` at `0.04` → set to `0.035`) to ensure placement.
+```
 
 ## Off-canvas dialog links
 
@@ -27,3 +34,8 @@ To open links in Drupal’s off-canvas sidebar:
 - Ensure the attached library depends on `core/drupal.ajax`, `core/drupal.dialog.ajax`, and `core/drupal.dialog.off_canvas`.
 - Generate links with render arrays (`#type: link`, `#url`, `#title`) and avoid client-side injection of actions when server-side output can include the attributes.
 ```
+
+## AJAX rebuilds and drupalSettings
+
+- Drupal does not re-send `drupalSettings` on partial AJAX responses. If a behavior depends on fresh settings (e.g., AG Grid rows/page totals), include the data in the AJAX-replaced markup (hidden field/container) and read it client-side instead of relying on `drupalSettings` updates.
+- When using AJAX wrappers that replace only part of the form, ensure required hidden inputs (state) are inside the wrapper so they are included in the response.
