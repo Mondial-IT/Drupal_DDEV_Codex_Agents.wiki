@@ -39,3 +39,10 @@ To open links in Drupal’s off-canvas sidebar:
 
 - Drupal does not re-send `drupalSettings` on partial AJAX responses. If a behavior depends on fresh settings (e.g., AG Grid rows/page totals), include the data in the AJAX-replaced markup (hidden field/container) and read it client-side instead of relying on `drupalSettings` updates.
 - When using AJAX wrappers that replace only part of the form, ensure required hidden inputs (state) are inside the wrapper so they are included in the response.
+
+## AJAX forms standard
+
+- Unless explicitly stated otherwise, build forms as AJAX forms and extend `\Drupal\bm_core\Form\AjaxMessageFormBase`.
+- This base disables Drupal’s auto message injection and provides a single controlled message container plus helpers (`renderMessagesAjax()`, `replaceWrapperAjax()`).
+- Do not render `status_messages` yourself or target `[data-drupal-messages]`; use the base helpers instead.
+- For toast-style notifications, use `bm_notify` (bm_drupal_enhancements): attach the library `bm_notify/notify`, queue messages via the `bm_notify` service (`addStatus/addWarning/addError/addInfo/addNotification`), and append them with `addToResponse($response)`. `AjaxMessageFormBase` already does this when rendering messages.
