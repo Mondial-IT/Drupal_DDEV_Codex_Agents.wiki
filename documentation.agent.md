@@ -30,3 +30,13 @@ Active only when producing documentation **other than** project READMEs: archite
 
 6. **Terminology**
    - Align language with Drupal core (entities, bundles, services), BlueMarloc modules, and Life After Me naming standards.
+
+
+7. **The documentation agent follows rules from:**
+  - drupal-rules-for-demo-pages.md
+  - drupal-rules-for-forms.md
+  - drupal-rules-for-forms-bm_core__AjaxMessageFormBase.md
+  - drupal-rules-for-help-topics.md
+
+8. **Default instance**
+`ddev drush @ziston.ddev` is the default instance used in commands.
